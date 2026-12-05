@@ -2,6 +2,54 @@ import { Icons } from "@/components/icons";
 import { HomeIcon } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { Typescript } from "@/components/ui/svgs/typescript";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+
+type Skill = {
+  name: string;
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+type Hackathon = {
+  title: string;
+  dates: string;
+  location: string;
+  description: string;
+  image: string;
+  links: { href: string; title: string; icon: ReactNode }[];
+};
+
+const skills: Skill[] = [
+  { name: "JavaScript" },
+  { name: "TypeScript", icon: Typescript },
+  { name: "SQL" },
+  { name: "HTML5" },
+  { name: "CSS3" },
+  { name: "React", icon: ReactLight },
+  { name: "SQL Databases" },
+  { name: "Browser Local Storage" },
+  { name: "REST API Integration" },
+  { name: "AI API Integration" },
+  { name: "Git" },
+  { name: "GitHub" },
+  { name: "Firebase" },
+  { name: "Responsive Web Design" },
+  { name: "UI Development" },
+  { name: "CRUD Operations" },
+  { name: "Debugging" },
+  { name: "Problem-Solving" },
+];
+
+const hackathons: Hackathon[] = [
+  {
+    title: "School Hackathon",
+    dates: "",
+    location: "",
+    description:
+      "2nd Place: Collaborated in a team to develop an Android accessibility application using Android Studio to help deaf and hard-of-hearing people identify important environmental sounds, including fire alarms, babies crying, and car horns, through vibration-based alerts.",
+    image: "",
+    links: [],
+  },
+];
 
 export const DATA = {
   name: "Crystalangel Mujawo",
@@ -14,26 +62,7 @@ export const DATA = {
   summary:
     "Software Developer and third-year Bachelor of Science in Computer Information Systems student at Africa University, with hands-on experience building responsive web applications using JavaScript, React, HTML, CSS and Typescript. Experienced in developing reusable React components, integrating AI APIs, debugging applications, and working with SQL databases. Proficient in Git and GitHub, with practical software development experience through internships at Skill and Hex Softwares, personal projects, and school hackathons. Strong foundation in problem-solving and user interface development, with a focus on building functional, scalable, and user-friendly software solutions.",
   avatarUrl: "/crystal.jpeg",
-  skills: [
-    { name: "JavaScript" },
-    { name: "TypeScript", icon: Typescript },
-    { name: "SQL" },
-    { name: "HTML5" },
-    { name: "CSS3" },
-    { name: "React", icon: ReactLight },
-    { name: "SQL Databases" },
-    { name: "Browser Local Storage" },
-    { name: "REST API Integration" },
-    { name: "AI API Integration" },
-    { name: "Git" },
-    { name: "GitHub" },
-    { name: "Firebase" },
-    { name: "Responsive Web Design" },
-    { name: "UI Development" },
-    { name: "CRUD Operations" },
-    { name: "Debugging" },
-    { name: "Problem-Solving" },
-  ],
+  skills,
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
     email: "mujawocrystal@gmail.com",
@@ -207,15 +236,5 @@ export const DATA = {
       video: "",
     },
   ],
-  hackathons: [
-    {
-      title: "School Hackathon",
-      dates: "",
-      location: "",
-      description:
-        "2nd Place: Collaborated in a team to develop an Android accessibility application using Android Studio to help deaf and hard-of-hearing people identify important environmental sounds, including fire alarms, babies crying, and car horns, through vibration-based alerts.",
-      image: "",
-      links: [],
-    },
-  ],
+  hackathons,
 } as const;
